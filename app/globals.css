@@ -1,36 +1,104 @@
-@import "tailwindcss";
 
-:root {
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+/* Skills Section */
+
+.skills-section {
+  padding: 100px 0;
 }
 
-body {
-  font-family: var(--font-sans);
+.skills-heading {
+  margin-bottom: 45px;
 }
 
-code,
-pre,
-.font-mono {
-  font-family: var(--font-mono);
+.skills-heading h2 {
+  font-size: clamp(40px, 6vw, 68px);
+  font-weight: 800;
+  letter-spacing: -3px;
+  line-height: 1;
+  color: white;
+  margin: 20px 0;
 }
 
-.bg-tech-grid {
-  background-size: 44px 44px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+.skills-heading h2 span {
+  color: #a78bfa;
 }
 
-.bento-card {
+.skills-heading p {
+  color: #a1a1aa;
+  max-width: 500px;
+  line-height: 1.8;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.skill-card {
+  padding: 28px;
+  border-radius: 18px;
   background: rgba(24, 24, 27, 0.62);
   border: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(12px);
-  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+  transition: all 0.3s ease;
 }
 
-.bento-card:hover {
-  border-color: rgba(167, 139, 250, 0.42);
-  background: rgba(24, 24, 27, 0.85);
+.skill-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(167, 139, 250, 0.5);
   box-shadow: 0 0 35px -10px rgba(139, 92, 246, 0.28);
+}
+
+.skill-card-top {
+  display: flex;
+  justify-content: space-between;
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.skill-dot {
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 12px #a78bfa;
+}
+
+.skill-card h3 {
+  color: white;
+  font-size: 21px;
+  font-weight: 700;
+  margin: 25px 0 20px;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skill-tag {
+  padding: 9px 14px;
+  border-radius: 30px;
+  color: #d4d4d8;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  font-size: 13px;
+  transition: all 0.25s ease;
+}
+
+.skill-tag:hover {
+  color: white;
+  background: rgba(139,92,246,0.2);
+  border-color: #a78bfa;
+}
+
+@media (max-width: 650px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-section {
+    padding: 70px 0;
+  }
 }

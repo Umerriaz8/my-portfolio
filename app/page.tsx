@@ -43,6 +43,12 @@ interface ProjectItem {
   filter: string;
 }
 
+interface SkillGroup {
+  number: string;
+  title: string;
+  skills: string[];
+}
+
 const GITHUB_URL = "https://github.com/Umerriaz8";
 const LINKEDIN_URL = "https://www.linkedin.com/in/umer-riaz-331472438";
 const EMAIL = "umer.riaz@example.com";
@@ -133,6 +139,29 @@ const SKILLS = [
   { name: "Vercel", level: "Deployment", icon: Globe },
 ];
 
+const skillGroups: SkillGroup[] = [
+  {
+    number: "01",
+    title: "Frontend Development",
+    skills: ["Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Bootstrap"],
+  },
+  {
+    number: "02",
+    title: "Backend & Database",
+    skills: ["PHP", "MySQL"],
+  },
+  {
+    number: "03",
+    title: "Programming",
+    skills: ["Java", "Object-Oriented Programming"],
+  },
+  {
+    number: "04",
+    title: "Tools & Deployment",
+    skills: ["Git", "GitHub", "Vercel"],
+  },
+];
+
 const FILTERS = ["All", "PHP & MySQL", "Frontend", "Java OOP"];
 
 const fadeUp = {
@@ -150,6 +179,45 @@ const stagger = {
     transition: { staggerChildren: 0.12 },
   },
 };
+
+export function SkillsSection() {
+  return (
+    <section id="skills" className="skills-section">
+      <div className="skills-heading">
+        <span className="section-label">WHAT I WORK WITH / 04</span>
+        <h2>
+          My technical
+          <br />
+          <span>toolkit.</span>
+        </h2>
+        <p>
+          Technologies and tools I use to build, develop, and bring ideas to life.
+        </p>
+      </div>
+
+      <div className="skills-grid">
+        {skillGroups.map((group) => (
+          <article className="skill-card" key={group.number}>
+            <div className="skill-card-top">
+              <span>{group.number}</span>
+              <span className="skill-dot" />
+            </div>
+
+            <h3>{group.title}</h3>
+
+            <div className="skill-tags">
+              {group.skills.map((skill) => (
+                <span className="skill-tag" key={skill}>
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export default function PortfolioPage() {
   const [showIntro, setShowIntro] = useState(true);
@@ -204,6 +272,7 @@ export default function PortfolioPage() {
     { label: "Home", href: "#home" },
     { label: "Projects", href: "#work" },
     { label: "About", href: "#about" },
+    { label: "Skills", href: "#skills" },
     { label: "Contact", href: "#contact" },
   ];
 
@@ -729,114 +798,118 @@ export default function PortfolioPage() {
         </motion.div>
       </section>
 
-      {/* ABOUT */}
+      {/* ABOUT & SKILLS */}
       <section
         id="about"
         className="relative z-10 border-y border-white/[0.07] bg-white/[0.02] py-28"
       >
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-          >
-            <motion.p
-              variants={fadeUp}
-              className="font-mono text-xs tracking-[0.3em] text-teal-300"
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="grid gap-12 lg:grid-cols-2">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
             >
-              02 / BEHIND THE CODE
-            </motion.p>
-
-            <motion.h2
-              variants={fadeUp}
-              className="mt-5 text-4xl font-black leading-tight text-white sm:text-5xl"
-            >
-              More than just
-              <br />
-              <span className="text-teal-300">writing code.</span>
-            </motion.h2>
-
-            <motion.p
-              variants={fadeUp}
-              className="mt-7 max-w-xl text-base leading-8 text-slate-400"
-            >
-              I&apos;m a Software Engineering student passionate about building
-              practical digital solutions. My focus is on developing responsive
-              web applications, designing relational databases and understanding
-              the fundamentals of software architecture.
-            </motion.p>
-
-            <motion.p
-              variants={fadeUp}
-              className="mt-4 max-w-xl text-base leading-8 text-slate-400"
-            >
-              I enjoy turning complex requirements into structured,
-              understandable solutions. Every project is an opportunity to
-              improve my problem-solving skills and become a better engineer.
-            </motion.p>
-
-            <motion.div variants={fadeUp} className="mt-8">
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 rounded-xl border border-teal-300/30 px-5 py-3 text-sm font-semibold text-teal-300 transition hover:bg-teal-300 hover:text-[#041019]"
+              <motion.p
+                variants={fadeUp}
+                className="font-mono text-xs tracking-[0.3em] text-teal-300"
               >
-                <Briefcase size={18} /> Connect With Me
-                <ArrowUpRight size={16} />
-              </a>
+                02 / BEHIND THE CODE
+              </motion.p>
+
+              <motion.h2
+                variants={fadeUp}
+                className="mt-5 text-4xl font-black leading-tight text-white sm:text-5xl"
+              >
+                More than just
+                <br />
+                <span className="text-teal-300">writing code.</span>
+              </motion.h2>
+
+              <motion.p
+                variants={fadeUp}
+                className="mt-7 max-w-xl text-base leading-8 text-slate-400"
+              >
+                I&apos;m a Software Engineering student passionate about building
+                practical digital solutions. My focus is on developing responsive
+                web applications, designing relational databases and understanding
+                the fundamentals of software architecture.
+              </motion.p>
+
+              <motion.p
+                variants={fadeUp}
+                className="mt-4 max-w-xl text-base leading-8 text-slate-400"
+              >
+                I enjoy turning complex requirements into structured,
+                understandable solutions. Every project is an opportunity to
+                improve my problem-solving skills and become a better engineer.
+              </motion.p>
+
+              <motion.div variants={fadeUp} className="mt-8">
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 rounded-xl border border-teal-300/30 px-5 py-3 text-sm font-semibold text-teal-300 transition hover:bg-teal-300 hover:text-[#041019]"
+                >
+                  <Briefcase size={18} /> Connect With Me
+                  <ArrowUpRight size={16} />
+                </a>
+              </motion.div>
             </motion.div>
-          </motion.div>
 
-          {/* SKILLS */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="font-mono text-xs tracking-[0.3em] text-teal-300">
-                  MY TOOLKIT
-                </p>
-                <h3 className="mt-3 text-2xl font-bold text-white">
-                  Technologies &amp; Skills
-                </h3>
+            {/* SKILLS */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+            >
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="font-mono text-xs tracking-[0.3em] text-teal-300">
+                    MY TOOLKIT
+                  </p>
+                  <h3 className="mt-3 text-2xl font-bold text-white">
+                    Technologies &amp; Skills
+                  </h3>
+                </div>
+                <Command className="text-teal-300" size={28} />
               </div>
-              <Command className="text-teal-300" size={28} />
-            </div>
 
-            <div className="mt-8 grid grid-cols-2 gap-3">
-              {SKILLS.map((skill, index) => {
-                const Icon = skill.icon;
+              <div className="mt-8 grid grid-cols-2 gap-3">
+                {SKILLS.map((skill, index) => {
+                  const Icon = skill.icon;
 
-                return (
-                  <motion.div
-                    key={skill.name}
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.06 }}
-                    whileHover={{
-                      y: -4,
-                      borderColor: "rgba(94,234,212,0.5)",
-                    }}
-                    className="rounded-xl border border-white/[0.08] bg-[#0a1625] p-4 transition"
-                  >
-                    <Icon size={21} className="text-teal-300" />
-                    <p className="mt-4 text-sm font-semibold text-white">
-                      {skill.name}
-                    </p>
-                    <p className="mt-1 font-mono text-[10px] text-slate-500">
-                      {skill.level}
-                    </p>
-                  </motion.div>
-                );
-              })}
-            </div>
-          </motion.div>
+                  return (
+                    <motion.div
+                      key={skill.name}
+                      initial={{ opacity: 0, x: 20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: index * 0.06 }}
+                      whileHover={{
+                        y: -4,
+                        borderColor: "rgba(94,234,212,0.5)",
+                      }}
+                      className="rounded-xl border border-white/[0.08] bg-[#0a1625] p-4 transition"
+                    >
+                      <Icon size={21} className="text-teal-300" />
+                      <p className="mt-4 text-sm font-semibold text-white">
+                        {skill.name}
+                      </p>
+                      <p className="mt-1 font-mono text-[10px] text-slate-500">
+                        {skill.level}
+                      </p>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </motion.div>
+          </div>
+
+          <SkillsSection />
         </div>
       </section>
 
