@@ -92,7 +92,7 @@ const PROJECTS: Project[] = [
     githubUrl: "https://github.com/Umerriaz8/ai-nexus-website",
   },
   {
-    id: "java-oop-lab-tasks",
+    id: "java-oop-architecture-suite",
     title: "Java OOP Architecture Suite",
     tagline:
       "Object-oriented Java implementations for multi-role entities, interfaces, and inheritance.",
@@ -101,7 +101,7 @@ const PROJECTS: Project[] = [
     problem:
       "Modeling overlapping roles, shared contracts, and type hierarchies cleanly without duplicating logic or hitting ambiguity issues.",
     solution:
-      "Designed modular Java classes and interfaces—including multi-role entities, staff/student models, and inheritance/composition exercises[cite: 4, 6].",
+      "Designed modular Java classes and interfaces—including multi-role entities, staff/student models, and inheritance/composition exercises.",
     highlight: "Clean interface contracts + modular Java design",
     githubUrl: "https://github.com/Umerriaz8/java-oop-lab-tasks",
   },
@@ -124,8 +124,16 @@ export default function PortfolioPage() {
   const [cmdOpen, setCmdOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [showIntro, setShowIntro] = useState(true);
 
-  const email = "umerr8455@gmail.com";
+  const email = "umer.riaz@example.com";
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowIntro(false);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -143,6 +151,7 @@ export default function PortfolioPage() {
       } else if (e.key === "Escape") {
         setCmdOpen(false);
         setSelectedProject(null);
+        setShowIntro(false);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -156,6 +165,14 @@ export default function PortfolioPage() {
   };
 
   const quickActions = [
+    {
+      label: "Replay Intro Animation",
+      hint: "Effect",
+      onClick: () => {
+        setCmdOpen(false);
+        setShowIntro(true);
+      },
+    },
     {
       label: "Jump to Projects",
       hint: "Section",
@@ -202,6 +219,41 @@ export default function PortfolioPage() {
 
   return (
     <div className="relative min-h-screen bg-tech-grid text-zinc-100">
+      {/* OPENING INTRO NAME EFFECT */}
+      <AnimatePresence>
+        {showIntro && (
+          <motion.div
+            initial={{ opacity: 1 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, y: -24 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            onClick={() => setShowIntro(false)}
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-zinc-950 px-6 cursor-pointer"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 18, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, scale: 0.98 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="text-center"
+            >
+              <span className="inline-block rounded-full border border-violet-400/25 bg-violet-500/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-violet-300 mb-4">
+                Portfolio
+              </span>
+              <h1 className="text-4xl sm:text-6xl font-bold tracking-tight bg-gradient-to-r from-white via-violet-200 to-cyan-200 bg-clip-text text-transparent">
+                Umer Riaz
+              </h1>
+              <motion.div
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="mx-auto mt-4 h-[2px] w-28 origin-left rounded-full bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-300"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Ambient Cursor Spotlight */}
       <div
         className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-300"
