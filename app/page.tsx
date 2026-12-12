@@ -62,8 +62,8 @@ const PROJECTS: ProjectItem[] = [
     title: "Hospital Management System",
     category: "Full-Stack Development",
     summary:
-      "An end-to-end hospital platform managing patients, doctors, appointments, medical records and billing through an organized database architecture.",
-    takeaway: "Relational database design & structured CRUD",
+      "Built workflows for patient registration, doctor scheduling, appointments, medical history, and billing backed by linked relational tables.",
+    takeaway: "Structuring multi-table records without data duplication",
     stack: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
     githubUrl: "https://github.com/Umerriaz8/hospital-management-system",
     number: "01",
@@ -76,8 +76,8 @@ const PROJECTS: ProjectItem[] = [
     title: "University Management System",
     category: "Database Engineering",
     summary:
-      "A centralized academic management platform designed to organize student records, administrative operations and university workflows.",
-    takeaway: "Academic data management & responsive UI",
+      "Created records management for students, courses, and departments with role-based views and SQL queries for everyday academic operations.",
+    takeaway: "Connecting relational schemas to clean form workflows",
     stack: ["PHP", "MySQL", "HTML", "CSS"],
     githubUrl: "https://github.com/Umerriaz8/university-management-system",
     number: "02",
@@ -90,8 +90,8 @@ const PROJECTS: ProjectItem[] = [
     title: "Inventory Management System",
     category: "Full-Stack Development",
     summary:
-      "A centralized inventory solution for managing stock levels, item updates and records with reliable database operations.",
-    takeaway: "Stock tracking & clean database operations",
+      "Developed item tracking, stock quantity updates, and entry/exit logs so inventory changes stay consistent across records.",
+    takeaway: "Keeping stock counts accurate across add and update actions",
     stack: ["PHP", "MySQL", "JavaScript", "Bootstrap"],
     githubUrl: "https://github.com/Umerriaz8/Inventory-Management-System",
     number: "03",
@@ -104,8 +104,8 @@ const PROJECTS: ProjectItem[] = [
     title: "AI Nexus Website",
     category: "Frontend Engineering",
     summary:
-      "A modern AI agency landing page featuring responsive layouts, smooth transitions, polished UI components and client-side validation.",
-    takeaway: "Frontend experience & interactive design",
+      "Designed a responsive landing page with structured sections, motion transitions, and interactive form validation for desktop and mobile screens.",
+    takeaway: "Balancing visual polish, responsiveness, and clean layout spacing",
     stack: ["HTML", "CSS", "JavaScript"],
     githubUrl: "https://github.com/Umerriaz8/ai-nexus-website",
     number: "04",
@@ -118,8 +118,8 @@ const PROJECTS: ProjectItem[] = [
     title: "Java OOP Architecture Suite",
     category: "Software Engineering",
     summary:
-      "A collection of modular Java solutions exploring interfaces, inheritance, composition and reusable object-oriented architecture.",
-    takeaway: "Reusable OOP architecture & clean contracts",
+      "Implemented lab and practice programs using classes, inheritance, composition, and interfaces to separate responsibilities cleanly.",
+    takeaway: "Applying encapsulation and composition instead of monolithic code",
     stack: ["Java", "OOP", "Interfaces"],
     githubUrl: "https://github.com/Umerriaz8/java-oop-lab-tasks",
     number: "05",
@@ -194,7 +194,8 @@ export function SkillsSection() {
           <span>toolkit.</span>
         </h2>
         <p>
-          Technologies and tools I use to build, develop, and bring ideas to life.
+          Languages, frameworks, and tools I use across academic labs and web
+          projects.
         </p>
       </div>
 
@@ -472,7 +473,7 @@ export default function PortfolioPage() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal-300 opacity-70" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-teal-300" />
               </span>
-              SOFTWARE ENGINEERING STUDENT
+              BS SOFTWARE ENGINEERING STUDENT
             </div>
           </motion.div>
 
@@ -496,8 +497,8 @@ export default function PortfolioPage() {
 
           <motion.div variants={fadeUp} className="mt-6">
             <h2 className="text-xl font-semibold text-slate-200 sm:text-2xl">
-              Building ideas into{" "}
-              <span className="text-teal-300">digital reality.</span>
+              Software engineering student building{" "}
+              <span className="text-teal-300">database-driven web apps.</span>
             </h2>
           </motion.div>
 
@@ -505,9 +506,8 @@ export default function PortfolioPage() {
             variants={fadeUp}
             className="mt-5 max-w-xl text-base leading-8 text-slate-400"
           >
-            I develop modern web applications, database-driven systems and
-            structured object-oriented software. I believe great software
-            starts with clean logic, thoughtful design and attention to detail.
+            I build full-stack web apps with Next.js, TypeScript, PHP, and
+            MySQL, alongside structured object-oriented programs in Java.
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-9 flex flex-wrap gap-4">
@@ -551,15 +551,15 @@ export default function PortfolioPage() {
               </p>
             </div>
             <div>
-              <p className="text-3xl font-bold text-white">10+</p>
+              <p className="text-3xl font-bold text-white">10</p>
               <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-slate-500">
-                Technologies
+                Core Skills Listed
               </p>
             </div>
             <div>
-              <p className="text-3xl font-bold text-white">∞</p>
+              <p className="text-3xl font-bold text-white">2025–29</p>
               <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-slate-500">
-                Ideas to Build
+                BSSE Track
               </p>
             </div>
           </motion.div>
@@ -592,13 +592,13 @@ export default function PortfolioPage() {
 
               <div className="absolute bottom-5 left-5 right-5">
                 <p className="font-mono text-xs tracking-widest text-teal-300">
-                  SOFTWARE ENGINEER IN PROGRESS
+                  WEB &amp; DATABASE DEVELOPER
                 </p>
                 <h3 className="mt-2 text-3xl font-bold text-white">
                   Umer Riaz
                 </h3>
                 <p className="mt-1 text-sm text-slate-300">
-                  Developer • Problem Solver • Creator
+                  Next.js • PHP &amp; MySQL • Java OOP
                 </p>
               </div>
             </div>
@@ -607,7 +607,7 @@ export default function PortfolioPage() {
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-teal-300" />
                 <span className="font-mono text-xs text-slate-300">
-                  AVAILABLE FOR OPPORTUNITIES
+                  OPEN TO INTERNSHIPS
                 </span>
               </div>
               <Sparkles size={17} className="text-teal-300" />
@@ -622,7 +622,7 @@ export default function PortfolioPage() {
           >
             <div className="flex items-center gap-2">
               <Code2 className="text-teal-300" size={18} />
-              <span className="font-mono text-xs text-white">Clean Code</span>
+              <span className="font-mono text-xs text-white">Next.js &amp; TS</span>
             </div>
           </motion.div>
 
@@ -663,9 +663,9 @@ export default function PortfolioPage() {
               "JAVASCRIPT",
               "PHP",
               "MYSQL",
-              "JAVA",
-              "TAILWIND CSS",
-              "GIT",
+              "JAVA OOP",
+              "BOOTSTRAP",
+              "GIT & GITHUB",
             ].map((tech, i) => (
               <div key={`${index}-${i}`} className="flex items-center gap-12">
                 <span className="font-mono text-sm font-semibold tracking-[0.2em] text-slate-500">
@@ -696,12 +696,12 @@ export default function PortfolioPage() {
             <div className="mt-4 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
                 <h2 className="text-4xl font-black tracking-tight text-white sm:text-5xl">
-                  Things I&apos;ve{" "}
+                  Projects I&apos;ve{" "}
                   <span className="text-teal-300">built.</span>
                 </h2>
                 <p className="mt-4 max-w-lg leading-7 text-slate-400">
-                  A collection of projects where ideas meet logic, databases and
-                  creative engineering.
+                  Web applications, database-backed CRUD tools, and Java OOP
+                  projects with source code on GitHub.
                 </p>
               </div>
 
@@ -851,28 +851,27 @@ export default function PortfolioPage() {
                 variants={fadeUp}
                 className="mt-5 text-4xl font-black leading-tight text-white sm:text-5xl"
               >
-                More than just
+                Practical code over
                 <br />
-                <span className="text-teal-300">writing code.</span>
+                <span className="text-teal-300">unnecessary clutter.</span>
               </motion.h2>
 
               <motion.p
                 variants={fadeUp}
                 className="mt-7 max-w-xl text-base leading-8 text-slate-400"
               >
-                I&apos;m a Software Engineering student passionate about building
-                practical digital solutions. My focus is on developing responsive
-                web applications, designing relational databases and understanding
-                the fundamentals of software architecture.
+                I&apos;m a BS Software Engineering student at The University of
+                Haripur focusing on web interfaces, PHP/MySQL CRUD systems, and
+                object-oriented design in Java.
               </motion.p>
 
               <motion.p
                 variants={fadeUp}
                 className="mt-4 max-w-xl text-base leading-8 text-slate-400"
               >
-                I enjoy turning complex requirements into structured,
-                understandable solutions. Every project is an opportunity to
-                improve my problem-solving skills and become a better engineer.
+                I like breaking requirements into clear database tables,
+                reusable components, and straightforward workflows that are easy
+                to debug and maintain.
               </motion.p>
 
               <motion.div variants={fadeUp} className="mt-8 flex flex-wrap gap-3">
@@ -973,16 +972,16 @@ export default function PortfolioPage() {
             variants={fadeUp}
             className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl"
           >
-            Let&apos;s build something{" "}
-            <span className="text-teal-300">reliable.</span>
+            Open to internships and{" "}
+            <span className="text-teal-300">entry-level roles.</span>
           </motion.h2>
 
           <motion.p
             variants={fadeUp}
             className="mx-auto mt-4 max-w-xl text-base leading-7 text-slate-400"
           >
-            Open to software engineering internships, collaborative projects, and
-            interesting development opportunities. Feel free to reach out.
+            Looking for web development or software engineering internships and
+            collaborative projects. Reach out via email, GitHub, or LinkedIn.
           </motion.p>
 
           <motion.div
