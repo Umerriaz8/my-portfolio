@@ -4,675 +4,659 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowUpRight,
-  Command,
-  Copy,
-  Check,
   Code2,
   Briefcase,
   Mail,
-  Terminal,
-  Sparkles,
-  Layers,
-  X,
-  Search,
+  ExternalLink,
+  FolderGit2,
+  Copy,
+  Check,
 } from "lucide-react";
 
-interface Project {
+interface ProjectItem {
   id: string;
   title: string;
-  tagline: string;
   role: string;
+  description: string;
+  architectureNote: string;
   stack: string[];
-  problem: string;
-  solution: string;
-  highlight: string;
   githubUrl: string;
-  liveUrl?: string;
+  featured: boolean;
+}
+
+interface ExperienceItem {
+  company: string;
+  role: string;
+  period: string;
+  points: string[];
 }
 
 const GITHUB_URL = "https://github.com/Umerriaz8";
 const LINKEDIN_URL = "https://www.linkedin.com/in/umer-riaz-331472438";
+const EMAIL = "umer.riaz@example.com";
 
-const PROJECTS: Project[] = [
+const EXPERIENCES: ExperienceItem[] = [
+  {
+    company: "Full-Stack Web",
+    role: "Web & MySQL Systems Builder",
+    period: "Academic & Personal Builds",
+    points: [
+      "Built relational database-backed web applications in PHP and MySQL with responsive Bootstrap interfaces.",
+      "Structured CRUD workflows for Hospital, University, and Inventory management with clear state and validation.",
+      "Focused on clean UI hierarchy, maintainable code structure, and practical end-to-end usability.",
+    ],
+  },
+  {
+    company: "Core & OOP",
+    role: "Java OOP & Architecture",
+    period: "Object-Oriented Design",
+    points: [
+      "Designed modular Java classes, interfaces, and inheritance hierarchies for multi-role entities.",
+      "Solved role-overlap and contract clarity problems cleanly without duplicating logic.",
+      "Applied object-oriented principles across structured lab and architectural exercises.",
+    ],
+  },
+  {
+    company: "Frontend & UI",
+    role: "Next.js, TypeScript & UI",
+    period: "Modern Web & Motion",
+    points: [
+      "Developed responsive interfaces and landing experiences using HTML, CSS, JavaScript, TypeScript, and Next.js.",
+      "Implemented smooth transitions, interactive modals, and client-side form validation.",
+      "Handled local builds, Git workflows, and production deployments on Vercel.",
+    ],
+  },
+];
+
+const PROJECTS: ProjectItem[] = [
   {
     id: "hospital-management-system",
     title: "Hospital Management System",
-    tagline:
-      "Full-stack web system for patients, doctors, appointments, billing, and medical records.",
-    role: "Full-Stack Web & MySQL",
+    role: "Featured System • Full-Stack Web & MySQL",
+    description:
+      "A structured web platform for managing patients, doctors, appointments, billing, and medical records with organized database operations and responsive Bootstrap layouts.",
+    architectureNote:
+      "Separates patient, doctor, scheduling, and billing records inside a normalized MySQL schema with clean form flows.",
     stack: ["HTML", "CSS", "JavaScript", "PHP", "MySQL", "Bootstrap"],
-    problem:
-      "Managing patient records, doctor schedules, appointments, and billing manually or in disconnected files leads to errors and slow lookups.",
-    solution:
-      "Built a structured PHP and MySQL web application with responsive Bootstrap views, authentication, and dedicated modules for patients, doctors, appointments, records, and billing.",
-    highlight: "End-to-end CRUD workflows + relational MySQL schema",
     githubUrl: "https://github.com/Umerriaz8/hospital-management-system",
+    featured: true,
   },
   {
     id: "university-management-system",
     title: "University Management System",
-    tagline:
-      "Academic and administrative web platform backed by PHP and MySQL with responsive UI.",
-    role: "Full-Stack Web & Database",
+    role: "Featured System • Full-Stack Web & Database",
+    description:
+      "Academic and administrative web system backed by PHP and MySQL, designed to keep institutional data organized and accessible across screen sizes.",
+    architectureNote:
+      "Combines relational database tables with responsive Bootstrap views for fast lookup and record updates.",
     stack: ["HTML", "CSS", "JavaScript", "PHP", "MySQL", "Bootstrap"],
-    problem:
-      "Academic data and institutional records need organized storage and accessible web workflows across devices.",
-    solution:
-      "Developed a responsive web system using PHP and MySQL with Bootstrap components to structure records and streamline core management tasks.",
-    highlight: "Structured database backing + responsive Bootstrap UI",
     githubUrl: "https://github.com/Umerriaz8/university-management-system",
+    featured: true,
   },
   {
     id: "inventory-management-system",
     title: "Inventory Management System",
-    tagline:
-      "Web-based stock and item tracking application built with PHP, MySQL, and Bootstrap.",
-    role: "Full-Stack Web & MySQL",
+    role: "Featured System • Full-Stack Web & MySQL",
+    description:
+      "Web-based stock and item tracking application built with PHP, MySQL, and Bootstrap to replace manual tracking with reliable centralized records.",
+    architectureNote:
+      "Keeps stock quantities and item records synchronized through structured CRUD operations and clear UI controls.",
     stack: ["HTML", "CSS", "JavaScript", "PHP", "MySQL", "Bootstrap"],
-    problem:
-      "Tracking stock levels and item updates without a centralized database makes inventory counts unreliable.",
-    solution:
-      "Implemented a PHP and MySQL inventory application with interactive front-end controls and Bootstrap styling to keep item records organized and up to date.",
-    highlight: "Centralized stock tracking + clean database operations",
     githubUrl: "https://github.com/Umerriaz8/Inventory-Management-System",
+    featured: true,
   },
   {
     id: "ai-nexus-website",
     title: "AI Nexus Website",
-    tagline:
-      "Responsive AI agency landing page with smooth scroll motion and form validation.",
     role: "Frontend & UI Engineering",
+    description:
+      "Responsive AI agency landing page with smooth scroll motion, clear section rhythm, and client-side form validation.",
+    architectureNote:
+      "Prioritizes crisp typography, responsive spacing, and interactive user feedback.",
     stack: ["HTML", "CSS", "JavaScript"],
-    problem:
-      "Agency landing pages often lose visitor engagement due to stiff layouts, jarring transitions, or weak form feedback.",
-    solution:
-      "Crafted a responsive landing page featuring smooth scroll animations, clean visual hierarchy, and client-side form validation.",
-    highlight: "Responsive layout + smooth scroll & form validation",
     githubUrl: "https://github.com/Umerriaz8/ai-nexus-website",
+    featured: false,
   },
   {
     id: "java-oop-architecture-suite",
     title: "Java OOP Architecture Suite",
-    tagline:
-      "Object-oriented Java implementations for multi-role entities, interfaces, and inheritance.",
     role: "OOP & Core Java",
+    description:
+      "Object-oriented Java implementations covering multi-role entities, interfaces, composition, and inheritance without ambiguity.",
+    architectureNote:
+      "Focuses on clean contracts, reusable components, and clear type modeling.",
     stack: ["Java", "OOP", "Interfaces", "Inheritance"],
-    problem:
-      "Modeling overlapping roles, shared contracts, and type hierarchies cleanly without duplicating logic or hitting ambiguity issues.",
-    solution:
-      "Designed modular Java classes and interfaces—including multi-role entities, staff/student models, and inheritance/composition exercises.",
-    highlight: "Clean interface contracts + modular Java design",
     githubUrl: "https://github.com/Umerriaz8/java-oop-lab-tasks",
+    featured: false,
   },
 ];
 
-const TECH_STACK = [
-  "HTML & CSS",
-  "JavaScript",
-  "TypeScript",
-  "PHP",
-  "MySQL",
-  "Bootstrap",
-  "Java",
-  "Next.js & Git",
+const RECENT_TECH = [
+  "JavaScript & TypeScript",
+  "Next.js & React",
+  "PHP & MySQL",
+  "HTML, CSS & Bootstrap",
+  "Core Java & OOP",
+  "Git & Vercel",
 ];
 
 export default function PortfolioPage() {
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [copied, setCopied] = useState(false);
-  const [cmdOpen, setCmdOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [showIntro, setShowIntro] = useState(true);
-
-  const email = "umer.riaz@example.com";
+  const [activeTab, setActiveTab] = useState(0);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setShowIntro(false);
-    }, 1500);
+    }, 1550);
     return () => clearTimeout(timer);
   }, []);
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setCmdOpen((prev) => !prev);
-      } else if (e.key === "Escape") {
-        setCmdOpen(false);
-        setSelectedProject(null);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
         setShowIntro(false);
       }
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const copyEmail = async () => {
-    await navigator.clipboard.writeText(email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopyEmail = async () => {
+    await navigator.clipboard.writeText(EMAIL);
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 2000);
   };
 
-  const quickActions = [
-    {
-      label: "Replay Intro Animation",
-      hint: "Effect",
-      onClick: () => {
-        setCmdOpen(false);
-        setShowIntro(true);
-      },
-    },
-    {
-      label: "Jump to Projects",
-      hint: "Section",
-      onClick: () => {
-        setCmdOpen(false);
-        document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-      },
-    },
-    {
-      label: "Jump to Contact",
-      hint: "Section",
-      onClick: () => {
-        setCmdOpen(false);
-        document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-      },
-    },
-    {
-      label: "Copy Email Address",
-      hint: email,
-      onClick: () => {
-        copyEmail();
-        setCmdOpen(false);
-      },
-    },
-    {
-      label: "Open GitHub Profile",
-      hint: "Umerriaz8",
-      onClick: () => {
-        setCmdOpen(false);
-        window.open(GITHUB_URL, "_blank", "noopener,noreferrer");
-      },
-    },
-    {
-      label: "Open LinkedIn Profile",
-      hint: "Umer Riaz",
-      onClick: () => {
-        setCmdOpen(false);
-        window.open(LINKEDIN_URL, "_blank", "noopener,noreferrer");
-      },
-    },
-  ].filter((item) =>
-    item.label.toLowerCase().includes(query.toLowerCase())
-  );
+  const featuredProjects = PROJECTS.filter((p) => p.featured);
+  const otherProjects = PROJECTS.filter((p) => !p.featured);
 
   return (
-    <div className="relative min-h-screen bg-tech-grid text-zinc-100">
-      {/* OPENING INTRO NAME EFFECT */}
+    <div className="min-h-screen bg-[#0a192f] text-[#ccd6f6] selection:bg-[#64ffda]/20 selection:text-[#64ffda]">
+      {/* HEXAGON + "U" OPENING INTRO */}
       <AnimatePresence>
         {showIntro && (
           <motion.div
             initial={{ opacity: 1 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0, y: -24 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4, ease: "easeInOut" }}
             onClick={() => setShowIntro(false)}
-            className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-zinc-950 px-6 cursor-pointer"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#061121] cursor-pointer"
           >
-            <motion.div
-              initial={{ opacity: 0, y: 18, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.98 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="text-center"
-            >
-              <span className="inline-block rounded-full border border-violet-400/25 bg-violet-500/10 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-violet-300 mb-4">
-                Portfolio
-              </span>
-              <h1 className="text-4xl sm:text-6xl font-bold tracking-tight bg-gradient-to-r from-white via-violet-200 to-cyan-200 bg-clip-text text-transparent">
-                Umer Riaz
-              </h1>
-              <motion.div
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="mx-auto mt-4 h-[2px] w-28 origin-left rounded-full bg-gradient-to-r from-violet-400 via-fuchsia-400 to-cyan-300"
-              />
-            </motion.div>
+            <div className="relative flex h-24 w-24 items-center justify-center">
+              <svg
+                viewBox="0 0 100 100"
+                className="h-24 w-24 overflow-visible"
+                fill="none"
+              >
+                <motion.polygon
+                  points="50,5 91,27.5 91,72.5 50,95 9,72.5 9,27.5"
+                  stroke="#64ffda"
+                  strokeWidth="3.5"
+                  strokeLinejoin="round"
+                  initial={{ pathLength: 0, opacity: 0.4 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </svg>
+              <motion.span
+                initial={{ opacity: 0, scale: 0.75 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.4, delay: 0.35, ease: "easeOut" }}
+                className="absolute font-mono text-3xl font-bold text-[#64ffda]"
+              >
+                U
+              </motion.span>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Ambient Cursor Spotlight */}
-      <div
-        className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-300"
-        style={{
-          background: `radial-gradient(600px circle at ${mousePos.x}px ${mousePos.y}px, rgba(139, 92, 246, 0.12), transparent 80%)`,
-        }}
-      />
-
-      {/* Top Sticky Floating Header */}
-      <header className="sticky top-4 z-30 mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-zinc-950/75 px-4 py-3 backdrop-blur-xl shadow-2xl">
-          <a href="#" className="flex items-center gap-2.5 group">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-violet-500/15 border border-violet-400/30 font-mono text-xs font-semibold text-violet-300 group-hover:bg-violet-500/25 transition">
-              UR
-            </span>
-            <span className="text-sm font-semibold tracking-tight text-zinc-100">
-              Umer Riaz
+      {/* TOP NAVBAR */}
+      <header className="sticky top-0 z-30 border-b border-[#112240]/80 bg-[#0a192f]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-10">
+          <a
+            href="#"
+            aria-label="Umer Riaz Home"
+            className="group flex items-center gap-3"
+          >
+            <span className="relative flex h-10 w-10 items-center justify-center">
+              <svg viewBox="0 0 100 100" className="h-10 w-10" fill="none">
+                <polygon
+                  points="50,5 91,27.5 91,72.5 50,95 9,72.5 9,27.5"
+                  stroke="#64ffda"
+                  strokeWidth="5"
+                  strokeLinejoin="round"
+                  className="transition duration-300 group-hover:fill-[#64ffda]/10"
+                />
+              </svg>
+              <span className="absolute font-mono text-sm font-bold text-[#64ffda]">
+                U
+              </span>
             </span>
           </a>
 
-          <nav className="hidden md:flex items-center gap-6 text-sm text-zinc-400">
-            <a href="#about" className="hover:text-white transition">
-              About
+          <nav className="flex items-center gap-5 sm:gap-8 font-mono text-xs sm:text-[13px]">
+            <a
+              href="#about"
+              className="text-[#ccd6f6] transition hover:text-[#64ffda]"
+            >
+              <span className="text-[#64ffda]">01.</span> About
             </a>
-            <a href="#projects" className="hover:text-white transition">
-              Projects
+            <a
+              href="#experience"
+              className="hidden sm:inline text-[#ccd6f6] transition hover:text-[#64ffda]"
+            >
+              <span className="text-[#64ffda]">02.</span> Focus
             </a>
-            <a href="#contact" className="hover:text-white transition">
-              Contact
+            <a
+              href="#projects"
+              className="text-[#ccd6f6] transition hover:text-[#64ffda]"
+            >
+              <span className="text-[#64ffda]">03.</span> Work
+            </a>
+            <a
+              href="#contact"
+              className="text-[#ccd6f6] transition hover:text-[#64ffda]"
+            >
+              <span className="text-[#64ffda]">04.</span> Contact
+            </a>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded border border-[#64ffda] px-3.5 py-2 text-[#64ffda] transition hover:bg-[#64ffda]/10"
+            >
+              GitHub
             </a>
           </nav>
-
-          <button
-            onClick={() => setCmdOpen(true)}
-            className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-zinc-300 hover:border-violet-400/40 hover:bg-white/[0.08] transition cursor-pointer"
-          >
-            <Command className="h-3.5 w-3.5 text-violet-400" />
-            <span>Quick Menu</span>
-            <kbd className="rounded bg-black/60 px-1.5 py-0.5 font-mono text-[10px] text-zinc-400 border border-white/10">
-              Ctrl K
-            </kbd>
-          </button>
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 pt-10 pb-24">
-        {/* BENTO GRID SECTION */}
-        <section id="about" className="grid grid-cols-1 md:grid-cols-12 gap-4">
-          {/* Hero Main Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="md:col-span-9 bento-card flex flex-col justify-between rounded-3xl p-6 sm:p-8"
-          >
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300 mb-5">
-                <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                Open to Engineering Roles &amp; Selective Builds
-              </div>
+      {/* LEFT SOCIAL SIDEBAR (DESKTOP) */}
+      <aside className="fixed bottom-0 left-7 z-20 hidden lg:flex flex-col items-center gap-5 text-[#8892b0]">
+        <a
+          href={GITHUB_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          className="transition hover:-translate-y-1 hover:text-[#64ffda]"
+        >
+          <Code2 className="h-5 w-5" />
+        </a>
+        <a
+          href={LINKEDIN_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          className="transition hover:-translate-y-1 hover:text-[#64ffda]"
+        >
+          <Briefcase className="h-5 w-5" />
+        </a>
+        <a
+          href={`mailto:${EMAIL}`}
+          aria-label="Email"
+          className="transition hover:-translate-y-1 hover:text-[#64ffda]"
+        >
+          <Mail className="h-5 w-5" />
+        </a>
+        <div className="h-24 w-[1px] bg-[#8892b0]/40" />
+      </aside>
 
-              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.1]">
-                Umer Riaz —{" "}
-                <span className="bg-gradient-to-r from-violet-300 via-fuchsia-200 to-cyan-200 bg-clip-text text-transparent">
-                  Software Engineer
-                </span>{" "}
-                building sharp, reliable software.
-              </h1>
+      {/* RIGHT EMAIL SIDEBAR (DESKTOP) */}
+      <aside className="fixed bottom-0 right-7 z-20 hidden lg:flex flex-col items-center gap-6 text-[#8892b0]">
+        <a
+          href={`mailto:${EMAIL}`}
+          style={{ writingMode: "vertical-rl" }}
+          className="font-mono text-xs tracking-widest transition hover:-translate-y-1 hover:text-[#64ffda]"
+        >
+          {EMAIL}
+        </a>
+        <div className="h-24 w-[1px] bg-[#8892b0]/40" />
+      </aside>
 
-              <p className="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-zinc-400">
-                Software engineering student focused on clean UI architecture,
-                relational databases, and practical web and OOP systems. I care
-                about clarity, reliability, and code that holds up in practice.
-              </p>
-            </div>
+      {/* MAIN CONTENT */}
+      <main className="mx-auto max-w-5xl px-6 sm:px-10 lg:px-16">
+        {/* HERO SECTION */}
+        <section className="flex min-h-[78vh] flex-col justify-center py-16">
+          <p className="font-mono text-sm sm:text-base text-[#64ffda]">
+            Hi, my name is
+          </p>
+          <h1 className="mt-3 text-4xl font-bold tracking-tight text-[#ccd6f6] sm:text-6xl lg:text-7xl">
+            Umer Riaz.
+          </h1>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#8892b0] sm:text-5xl lg:text-6xl">
+            I build things for the web.
+          </h2>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-[#8892b0] sm:text-lg">
+            I&apos;m a software engineering student focused on building practical
+            web applications, structured{" "}
+            <span className="text-[#64ffda]">relational databases</span>, and
+            clean <span className="text-[#64ffda]">object-oriented</span>{" "}
+            software that holds up in real-world use.
+          </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition"
-              >
-                Explore Projects
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-
-              <button
-                onClick={copyEmail}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.08] transition cursor-pointer"
-              >
-                {copied ? (
-                  <>
-                    <Check className="h-4 w-4 text-emerald-400" />
-                    <span>Email Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-4 w-4 text-zinc-400" />
-                    <span>Copy Email</span>
-                  </>
-                )}
-              </button>
-            </div>
-          </motion.div>
-
-          {/* Compact Profile Portrait Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            className="md:col-span-3 bento-card relative overflow-hidden rounded-3xl min-h-[220px] md:min-h-[250px] max-h-[290px] group"
-          >
-            <Image
-              src="/umer1.jpg"
-              alt="Umer Riaz"
-              fill
-              sizes="(max-width: 768px) 100vw, 25vw"
-              className="object-cover object-top transition duration-500 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent" />
-            <div className="absolute bottom-3.5 left-3.5 right-3.5 flex items-end justify-between">
-              <div>
-                <p className="font-mono text-[10px] uppercase tracking-wider text-violet-300">
-                  Software Engineering
-                </p>
-                <p className="text-sm font-semibold text-white">Umer Riaz</p>
-              </div>
-              <span className="rounded-md border border-white/15 bg-black/60 px-2 py-0.5 font-mono text-[10px] text-zinc-300 backdrop-blur">
-                PK
-              </span>
-            </div>
-          </motion.div>
-
-          {/* Tech Stack Bento Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45 }}
-            className="md:col-span-7 bento-card rounded-3xl p-6"
-          >
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-400 mb-4">
-              <Layers className="h-4 w-4 text-violet-400" />
-              <span>Core Stack &amp; Tools</span>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {TECH_STACK.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-zinc-200 hover:border-violet-400/40 hover:bg-violet-500/10 transition"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Engineering Mindset Bento Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: 0.06 }}
-            className="md:col-span-5 bento-card rounded-3xl p-6 flex flex-col justify-between"
-          >
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-zinc-400 mb-3">
-              <Terminal className="h-4 w-4 text-cyan-400" />
-              <span>How I Approach Work</span>
-            </div>
-            <p className="text-sm text-zinc-300 leading-relaxed">
-              Break problems into clear components, build working iterations
-              early, debug systematically, and polish the details users actually
-              feel.
-            </p>
-          </motion.div>
+          <div className="mt-9 flex flex-wrap items-center gap-4">
+            <a
+              href="#projects"
+              className="rounded border border-[#64ffda] px-6 py-3.5 font-mono text-sm text-[#64ffda] transition hover:bg-[#64ffda]/10"
+            >
+              View My Work
+            </a>
+            <button
+              onClick={handleCopyEmail}
+              className="inline-flex items-center gap-2 rounded border border-[#233554] bg-[#112240] px-5 py-3.5 font-mono text-sm text-[#ccd6f6] transition hover:border-[#64ffda]/60 hover:text-[#64ffda] cursor-pointer"
+            >
+              {copiedEmail ? (
+                <>
+                  <Check className="h-4 w-4 text-[#64ffda]" />
+                  <span>Email Copied</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-4 w-4 text-[#64ffda]" />
+                  <span>Copy Email</span>
+                </>
+              )}
+            </button>
+          </div>
         </section>
 
-        {/* PROJECTS SECTION */}
-        <section id="projects" className="mt-16">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
-            <div>
-              <div className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-violet-400">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Selected Work</span>
-              </div>
-              <h2 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                Projects &amp; Case Studies
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-zinc-400">
-              Click any card to inspect problem, solution &amp; architecture notes.
-            </p>
+        {/* 01. ABOUT ME */}
+        <section id="about" className="py-20">
+          <div className="flex items-center gap-3">
+            <h2 className="flex items-baseline gap-2 text-2xl font-bold text-[#ccd6f6] sm:text-3xl">
+              <span className="font-mono text-lg text-[#64ffda] sm:text-xl">
+                01.
+              </span>
+              About Me
+            </h2>
+            <div className="h-[1px] flex-1 max-w-xs bg-[#233554]" />
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {PROJECTS.map((project, idx) => (
-              <motion.article
-                key={project.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.06 }}
-                onClick={() => setSelectedProject(project)}
-                className="bento-card group cursor-pointer flex flex-col justify-between rounded-3xl p-6"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="font-mono text-xs text-zinc-500">
-                      0{idx + 1} / {project.role}
+          <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-12 items-start">
+            <div className="md:col-span-7 space-y-4 text-[#8892b0] leading-relaxed">
+              <p>
+                Hello! I&apos;m Umer Riaz, a software engineering student who
+                enjoys turning requirements into clear, functional applications—from
+                database-backed management systems to responsive front-end
+                interfaces.
+              </p>
+              <p>
+                My work centers on structured{" "}
+                <span className="text-[#64ffda]">PHP &amp; MySQL</span> web
+                systems, modern{" "}
+                <span className="text-[#64ffda]">Next.js / TypeScript</span>{" "}
+                front-ends, and well-organized{" "}
+                <span className="text-[#64ffda]">Java OOP</span> design. I care
+                about clean architecture, readable code, and steady iteration.
+              </p>
+              <p>Here are a few technologies I&apos;ve been working with:</p>
+
+              <ul className="mt-4 grid grid-cols-2 gap-2.5 font-mono text-xs sm:text-sm text-[#a8b2d1]">
+                {RECENT_TECH.map((tech) => (
+                  <li key={tech} className="flex items-center gap-2">
+                    <span className="text-[#64ffda]">▹</span>
+                    <span>{tech}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* PORTRAIT WITH TEAL FRAME */}
+            <div className="md:col-span-5 flex justify-center">
+              <div className="group relative w-64 sm:w-72">
+                <div className="relative aspect-[4/5] w-full overflow-hidden rounded bg-[#112240]">
+                  <Image
+                    src="/umer1.jpg"
+                    alt="Umer Riaz"
+                    fill
+                    sizes="(max-width: 768px) 260px, 290px"
+                    className="object-cover object-top transition duration-300 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-[#64ffda]/10 mix-blend-screen transition duration-300 group-hover:bg-transparent" />
+                </div>
+                <div className="pointer-events-none absolute inset-0 translate-x-3 translate-y-3 rounded border-2 border-[#64ffda] -z-10 transition duration-300 group-hover:translate-x-2 group-hover:translate-y-2" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 02. FOCUS / ENGINEERING AREAS */}
+        <section id="experience" className="py-20 max-w-3xl">
+          <div className="flex items-center gap-3">
+            <h2 className="flex items-baseline gap-2 text-2xl font-bold text-[#ccd6f6] sm:text-3xl">
+              <span className="font-mono text-lg text-[#64ffda] sm:text-xl">
+                02.
+              </span>
+              Engineering Focus
+            </h2>
+            <div className="h-[1px] flex-1 max-w-xs bg-[#233554]" />
+          </div>
+
+          <div className="mt-8 flex flex-col sm:flex-row gap-6">
+            <div className="flex sm:flex-col overflow-x-auto sm:overflow-visible border-b sm:border-b-0 sm:border-l border-[#233554]">
+              {EXPERIENCES.map((exp, idx) => {
+                const isActive = activeTab === idx;
+                return (
+                  <button
+                    key={exp.company}
+                    onClick={() => setActiveTab(idx)}
+                    className={`whitespace-nowrap px-4 py-3 text-left font-mono text-xs sm:text-sm transition cursor-pointer ${
+                      isActive
+                        ? "border-b-2 sm:border-b-0 sm:border-l-2 border-[#64ffda] bg-[#112240] text-[#64ffda]"
+                        : "text-[#8892b0] hover:bg-[#112240]/50 hover:text-[#ccd6f6]"
+                    }`}
+                  >
+                    {exp.company}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="min-h-[210px] flex-1 py-1">
+              <h3 className="text-lg sm:text-xl font-semibold text-[#ccd6f6]">
+                {EXPERIENCES[activeTab].role}{" "}
+                <span className="text-[#64ffda]">
+                  @ {EXPERIENCES[activeTab].company}
+                </span>
+              </h3>
+              <p className="mt-1 font-mono text-xs text-[#8892b0]">
+                {EXPERIENCES[activeTab].period}
+              </p>
+
+              <ul className="mt-4 space-y-3 text-sm sm:text-base text-[#8892b0]">
+                {EXPERIENCES[activeTab].points.map((pt) => (
+                  <li key={pt} className="flex items-start gap-2.5">
+                    <span className="mt-1 font-mono text-xs text-[#64ffda]">
+                      ▹
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-zinc-500 group-hover:text-violet-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition" />
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* 03. SOME THINGS I'VE BUILT */}
+        <section id="projects" className="py-20">
+          <div className="flex items-center gap-3">
+            <h2 className="flex items-baseline gap-2 text-2xl font-bold text-[#ccd6f6] sm:text-3xl">
+              <span className="font-mono text-lg text-[#64ffda] sm:text-xl">
+                03.
+              </span>
+              Some Things I&apos;ve Built
+            </h2>
+            <div className="h-[1px] flex-1 max-w-xs bg-[#233554]" />
+          </div>
+
+          <div className="mt-10 space-y-12">
+            {featuredProjects.map((project, index) => {
+              const reversed = index % 2 === 1;
+              return (
+                <article
+                  key={project.id}
+                  className="grid grid-cols-1 gap-6 rounded-lg bg-[#112240]/85 p-6 sm:p-8 md:grid-cols-12 items-center border border-[#233554]/70"
+                >
+                  <div
+                    className={`md:col-span-5 rounded-md border border-[#233554] bg-[#0a192f] p-5 ${
+                      reversed ? "md:order-2" : "md:order-1"
+                    }`}
+                  >
+                    <p className="font-mono text-xs uppercase tracking-wider text-[#64ffda]">
+                      Architecture Note
+                    </p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#a8b2d1]">
+                      {project.architectureNote}
+                    </p>
                   </div>
 
-                  <h3 className="text-lg font-semibold text-white group-hover:text-violet-200 transition">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
-                    {project.tagline}
-                  </p>
-                </div>
+                  <div
+                    className={`md:col-span-7 ${
+                      reversed ? "md:order-1 md:text-left" : "md:order-2 md:text-right"
+                    }`}
+                  >
+                    <p className="font-mono text-xs text-[#64ffda]">
+                      {project.role}
+                    </p>
+                    <h3 className="mt-1 text-xl sm:text-2xl font-bold text-[#ccd6f6]">
+                      {project.title}
+                    </h3>
+                    <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#8892b0]">
+                      {project.description}
+                    </p>
 
-                <div className="mt-6 pt-4 border-t border-white/10 flex flex-wrap gap-1.5">
-                  {project.stack.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-md bg-white/[0.04] px-2 py-1 font-mono text-[11px] text-zinc-300"
+                    <ul
+                      className={`mt-4 flex flex-wrap gap-3 font-mono text-xs text-[#a8b2d1] ${
+                        reversed ? "justify-start" : "md:justify-end"
+                      }`}
                     >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </motion.article>
-            ))}
+                      {project.stack.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+
+                    <div
+                      className={`mt-5 flex items-center gap-4 ${
+                        reversed ? "justify-start" : "md:justify-end"
+                      }`}
+                    >
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${project.title} on GitHub`}
+                        className="inline-flex items-center gap-1.5 font-mono text-xs text-[#ccd6f6] transition hover:text-[#64ffda]"
+                      >
+                        <Code2 className="h-4 w-4" />
+                        <span>Repository</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <div className="mt-20">
+            <h3 className="text-center text-xl sm:text-2xl font-semibold text-[#ccd6f6]">
+              Other Noteworthy Projects
+            </h3>
+
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {otherProjects.map((project) => (
+                <a
+                  key={project.id}
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col justify-between rounded bg-[#112240] p-6 border border-[#233554]/60 transition hover:-translate-y-1.5 hover:border-[#64ffda]/50"
+                >
+                  <div>
+                    <div className="flex items-center justify-between text-[#64ffda]">
+                      <FolderGit2 className="h-8 w-8" />
+                      <ExternalLink className="h-4 w-4 text-[#8892b0] transition group-hover:text-[#64ffda]" />
+                    </div>
+                    <h4 className="mt-5 text-lg font-semibold text-[#ccd6f6] transition group-hover:text-[#64ffda]">
+                      {project.title}
+                    </h4>
+                    <p className="mt-2 text-sm leading-relaxed text-[#8892b0]">
+                      {project.description}
+                    </p>
+                  </div>
+
+                  <ul className="mt-6 flex flex-wrap gap-2.5 font-mono text-xs text-[#8892b0]">
+                    {project.stack.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </a>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* CONTACT SECTION */}
-        <section
-          id="contact"
-          className="mt-16 bento-card rounded-3xl p-6 sm:p-10"
-        >
-          <div className="max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-wider text-violet-400">
-              Contact
-            </p>
-            <h2 className="mt-2 text-2xl sm:text-4xl font-bold tracking-tight text-white">
-              Let&apos;s build something solid together.
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-zinc-400">
-              Have a project idea, internship opportunity, or technical
-              collaboration in mind? Reach out directly.
-            </p>
+        {/* 04. WHAT'S NEXT? GET IN TOUCH */}
+        <section id="contact" className="py-24 text-center max-w-xl mx-auto">
+          <p className="font-mono text-sm text-[#64ffda]">
+            04. What&apos;s Next?
+          </p>
+          <h2 className="mt-2 text-3xl sm:text-5xl font-bold text-[#ccd6f6]">
+            Get In Touch
+          </h2>
+          <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#8892b0]">
+            Have a project idea, software role, or technical collaboration in
+            mind? My inbox is open—feel free to reach out on email, GitHub, or
+            LinkedIn.
+          </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href={`mailto:${email}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-violet-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-400 transition"
-              >
-                <Mail className="h-4 w-4" />
-                <span>Send Email</span>
-              </a>
-
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.08] transition"
-              >
-                <Code2 className="h-4 w-4" />
-                <span>GitHub</span>
-              </a>
-
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-zinc-200 hover:bg-white/[0.08] transition"
-              >
-                <Briefcase className="h-4 w-4" />
-                <span>LinkedIn</span>
-              </a>
-            </div>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="rounded border border-[#64ffda] px-7 py-3.5 font-mono text-sm text-[#64ffda] transition hover:bg-[#64ffda]/10"
+            >
+              Say Hello
+            </a>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded border border-[#233554] bg-[#112240] px-6 py-3.5 font-mono text-sm text-[#ccd6f6] transition hover:border-[#64ffda]/60 hover:text-[#64ffda]"
+            >
+              LinkedIn
+            </a>
           </div>
         </section>
       </main>
 
-      {/* PROJECT CASE STUDY MODAL */}
-      <AnimatePresence>
-        {selectedProject && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      {/* FOOTER */}
+      <footer className="pb-8 pt-4 text-center font-mono text-xs text-[#8892b0]">
+        <div className="mb-3 flex justify-center gap-5 lg:hidden">
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#64ffda]"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl rounded-3xl border border-white/15 bg-zinc-950 p-6 sm:p-8 shadow-2xl"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="font-mono text-xs text-violet-400">
-                    {selectedProject.role}
-                  </p>
-                  <h3 className="mt-1 text-2xl font-bold text-white">
-                    {selectedProject.title}
-                  </h3>
-                </div>
-                <button
-                  onClick={() => setSelectedProject(null)}
-                  className="rounded-xl border border-white/10 p-2 text-zinc-400 hover:text-white hover:bg-white/5 cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              <div className="mt-6 space-y-4 text-sm">
-                <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
-                  <p className="font-mono text-xs uppercase text-zinc-400 mb-1">
-                    Problem
-                  </p>
-                  <p className="text-zinc-200 leading-relaxed">
-                    {selectedProject.problem}
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
-                  <p className="font-mono text-xs uppercase text-zinc-400 mb-1">
-                    Approach &amp; Implementation
-                  </p>
-                  <p className="text-zinc-200 leading-relaxed">
-                    {selectedProject.solution}
-                  </p>
-                </div>
-
-                <div className="flex items-center justify-between pt-2">
-                  <span className="font-mono text-xs text-emerald-400">
-                    ★ {selectedProject.highlight}
-                  </span>
-                  <a
-                    href={selectedProject.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-semibold text-zinc-950 hover:bg-zinc-200 transition"
-                  >
-                    <span>View Code</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* COMMAND PALETTE (CTRL + K) */}
-      <AnimatePresence>
-        {cmdOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setCmdOpen(false)}
-            className="fixed inset-0 z-50 flex items-start justify-center bg-black/75 pt-24 p-4 backdrop-blur-sm"
+            GitHub
+          </a>
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#64ffda]"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.97, y: -8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97, y: -8 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg overflow-hidden rounded-2xl border border-white/15 bg-zinc-950 shadow-2xl"
-            >
-              <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
-                <Search className="h-4 w-4 text-zinc-400" />
-                <input
-                  type="text"
-                  autoFocus
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Type a command or jump to section..."
-                  className="w-full bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none"
-                />
-                <button
-                  onClick={() => setCmdOpen(false)}
-                  className="font-mono text-[11px] text-zinc-500 hover:text-zinc-300 cursor-pointer"
-                >
-                  ESC
-                </button>
-              </div>
-
-              <div className="p-2 max-h-72 overflow-y-auto">
-                {quickActions.length > 0 ? (
-                  quickActions.map((action) => (
-                    <button
-                      key={action.label}
-                      onClick={action.onClick}
-                      className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm text-zinc-200 hover:bg-violet-500/15 hover:text-white transition cursor-pointer"
-                    >
-                      <span>{action.label}</span>
-                      <span className="font-mono text-xs text-zinc-500">
-                        {action.hint}
-                      </span>
-                    </button>
-                  ))
-                ) : (
-                  <p className="px-3 py-6 text-center text-xs text-zinc-500">
-                    No matching action found.
-                  </p>
-                )}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            LinkedIn
+          </a>
+          <a href={`mailto:${EMAIL}`} className="hover:text-[#64ffda]">
+            Email
+          </a>
+        </div>
+        <p>Built by Umer Riaz • Next.js &amp; Tailwind CSS</p>
+      </footer>
     </div>
   );
 }
