@@ -51,7 +51,7 @@ interface SkillGroup {
 
 const GITHUB_URL = "https://github.com/Umerriaz8";
 const LINKEDIN_URL = "https://www.linkedin.com/in/umer-riaz-331472438";
-const EMAIL = "umer.riaz@example.com";
+const EMAIL = "umerr8455@gmail.com";
 
 const PROJECTS: ProjectItem[] = [
   {
@@ -589,7 +589,7 @@ export default function PortfolioPage() {
           <motion.div
             animate={{ y: [0, -10, 0] }}
             transition={{ duration: 4, repeat: Infinity }}
-            className="absolute -left-12 top-24 hidden rounded-xl border border-white/10 bg-[#0c1d30]/90 px-4 py-3 shadow-xl backdrop-blur-xl sm:block"
+            className="absolute -left-16 top-24 z-20 hidden rounded-xl border border-white/15 bg-[#0c1d30]/95 px-4 py-3 shadow-xl backdrop-blur-xl xl:block"
           >
             <div className="flex items-center gap-2">
               <Code2 className="text-teal-300" size={18} />
@@ -600,7 +600,7 @@ export default function PortfolioPage() {
           <motion.div
             animate={{ y: [0, 10, 0] }}
             transition={{ duration: 5, repeat: Infinity }}
-            className="absolute -right-10 bottom-28 hidden rounded-xl border border-white/10 bg-[#0c1d30]/90 px-4 py-3 shadow-xl backdrop-blur-xl sm:block"
+            className="absolute -right-16 bottom-28 z-20 hidden rounded-xl border border-white/15 bg-[#0c1d30]/95 px-4 py-3 shadow-xl backdrop-blur-xl xl:block"
           >
             <div className="flex items-center gap-2">
               <Database className="text-teal-300" size={18} />
