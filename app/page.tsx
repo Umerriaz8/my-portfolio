@@ -93,16 +93,16 @@ const PROJECTS: Project[] = [
   },
   {
     id: "java-oop-lab-tasks",
-    title: "Java OOP Lab Tasks",
+    title: "Java OOP Architecture Suite",
     tagline:
-      "Hands-on Java programs covering interfaces, inheritance, composition, and OOP design.",
-    role: "Object-Oriented Programming",
-    stack: ["Java"],
+      "Object-oriented Java implementations for multi-role entities, interfaces, and inheritance.",
+    role: "OOP & Core Java",
+    stack: ["Java", "OOP", "Interfaces", "Inheritance"],
     problem:
-      "Core OOP concepts like interfaces, multi-role modeling, and class hierarchies require clean separation of behavior and state.",
+      "Modeling overlapping roles, shared contracts, and type hierarchies cleanly without duplicating logic or hitting ambiguity issues.",
     solution:
-      "Wrote and organized practical Java implementations covering interfaces, class design, and object-oriented problem solving.",
-    highlight: "Modular OOP design + clean Java implementations",
+      "Designed modular Java classes and interfaces—including multi-role entities, staff/student models, and inheritance/composition exercises[cite: 4, 6].",
+    highlight: "Clean interface contracts + modular Java design",
     githubUrl: "https://github.com/Umerriaz8/java-oop-lab-tasks",
   },
 ];
