@@ -27,9 +27,6 @@ import {
   Globe,
   Zap,
   Command,
-  FileText,
-  Printer,
-  GraduationCap,
   Download,
 } from "lucide-react";
 
@@ -53,47 +50,11 @@ interface SkillGroup {
   skills: string[];
 }
 
-interface ResumeHighlight {
-  role: string;
-  org: string;
-  period: string;
-  points: string[];
-}
-
 const GITHUB_URL = "https://github.com/Umerriaz8";
 const LINKEDIN_URL = "https://www.linkedin.com/in/umer-riaz-331472438";
 const EMAIL = "umerr8455@gmail.com";
 const RESUME_PDF_URL = "/Umer_Riaz_Resume.pdf";
 const RESUME_DOWNLOAD_NAME = "Umer_Riaz_Resume.pdf";
-
-const RESUME_DATA = {
-  name: "Umer Riaz",
-  title: "Software Engineering Student & Full-Stack / Web Developer",
-  location: "Haripur / Oghi, Mansehra, Pakistan",
-  summary:
-    "Software Engineering student focused on building modern web applications, relational database-backed management systems, and clean object-oriented software using Next.js, TypeScript, PHP, MySQL, and Java.",
-  education: [
-    {
-      degree: "BS Software Engineering (In Progress)",
-      institution: "University / Academic Coursework",
-      period: "Ongoing",
-      details:
-        "Core coursework in Database Management Systems (MySQL), Object-Oriented Programming (Java), Web Technologies, and Software Architecture.",
-    },
-  ],
-  experience: [
-    {
-      role: "Web & Database Projects Developer",
-      org: "Academic & Self-Initiated Projects",
-      period: "Recent",
-      points: [
-        "Built Hospital, University, and Inventory Management Systems with PHP, MySQL, JavaScript, and Bootstrap.",
-        "Developed responsive frontend interfaces and interactive web applications using Next.js, TypeScript, HTML5, CSS3, and Framer Motion.",
-        "Implemented modular Java OOP solutions covering inheritance, interfaces, and composition.",
-      ],
-    },
-  ] as ResumeHighlight[],
-};
 
 const PROJECTS: ProjectItem[] = [
   {
@@ -261,199 +222,11 @@ export function SkillsSection() {
   );
 }
 
-export function ResumeSection({ onOpenModal }: { onOpenModal: () => void }) {
-  return (
-    <section
-      id="resume"
-      className="relative z-10 mx-auto max-w-7xl px-6 py-28"
-    >
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.2 }}
-        variants={stagger}
-      >
-        <motion.div
-          variants={fadeUp}
-          className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
-        >
-          <div>
-            <p className="font-mono text-xs tracking-[0.3em] text-teal-300">
-              02.5 / CURRICULUM VITAE
-            </p>
-            <h2 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl">
-              My <span className="text-teal-300">Resume.</span>
-            </h2>
-            <p className="mt-3 max-w-xl text-base leading-7 text-slate-400">
-              A concise overview of my education, technical projects, and core
-              development skills.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-3">
-            <a
-              href={RESUME_PDF_URL}
-              download={RESUME_DOWNLOAD_NAME}
-              className="inline-flex items-center gap-2 rounded-xl bg-teal-300 px-5 py-3 text-sm font-bold text-[#041019] transition hover:bg-teal-200"
-            >
-              <Download size={17} />
-              <span>Download PDF</span>
-            </a>
-
-            <button
-              type="button"
-              onClick={onOpenModal}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-teal-300/40 hover:text-teal-300"
-            >
-              <FileText size={17} />
-              <span>Preview / Print CV</span>
-            </button>
-          </div>
-        </motion.div>
-
-        <div className="mt-10 grid gap-6 lg:grid-cols-12">
-          {/* LEFT: EDUCATION & EXPERIENCE */}
-          <motion.div
-            variants={fadeUp}
-            className="space-y-6 lg:col-span-7"
-          >
-            <div className="rounded-2xl border border-white/[0.09] bg-[#0a1625] p-6">
-              <div className="flex items-center gap-3 text-teal-300">
-                <GraduationCap size={20} />
-                <h3 className="font-mono text-xs uppercase tracking-widest">
-                  Education
-                </h3>
-              </div>
-              {RESUME_DATA.education.map((edu) => (
-                <div key={edu.degree} className="mt-4">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h4 className="text-lg font-bold text-white">
-                      {edu.degree}
-                    </h4>
-                    <span className="rounded-md bg-teal-300/10 px-2.5 py-1 font-mono text-xs text-teal-300">
-                      {edu.period}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-sm text-slate-300">
-                    {edu.institution}
-                  </p>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                    {edu.details}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="rounded-2xl border border-white/[0.09] bg-[#0a1625] p-6">
-              <div className="flex items-center gap-3 text-teal-300">
-                <Briefcase size={20} />
-                <h3 className="font-mono text-xs uppercase tracking-widest">
-                  Experience &amp; Practical Work
-                </h3>
-              </div>
-              {RESUME_DATA.experience.map((exp) => (
-                <div key={exp.role} className="mt-4">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h4 className="text-lg font-bold text-white">{exp.role}</h4>
-                    <span className="rounded-md bg-white/[0.06] px-2.5 py-1 font-mono text-xs text-slate-300">
-                      {exp.period}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-sm text-teal-200">{exp.org}</p>
-                  <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-400">
-                    {exp.points.map((pt) => (
-                      <li key={pt} className="flex items-start gap-2.5">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-300" />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* RIGHT: SNAPSHOT CARD */}
-          <motion.div
-            variants={fadeUp}
-            className="flex flex-col justify-between rounded-2xl border border-teal-300/20 bg-gradient-to-br from-[#0c1d30] to-[#081321] p-6 lg:col-span-5"
-          >
-            <div>
-              <p className="font-mono text-xs tracking-widest text-teal-300">
-                RESUME SNAPSHOT
-              </p>
-              <h3 className="mt-2 text-2xl font-bold text-white">
-                {RESUME_DATA.name}
-              </h3>
-              <p className="mt-1 text-sm text-slate-300">{RESUME_DATA.title}</p>
-              <p className="mt-4 text-sm leading-relaxed text-slate-400">
-                {RESUME_DATA.summary}
-              </p>
-
-              <div className="mt-6 border-t border-white/10 pt-5">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                  Core Stack
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {[
-                    "Next.js",
-                    "TypeScript",
-                    "JavaScript",
-                    "PHP",
-                    "MySQL",
-                    "Java OOP",
-                    "Git",
-                  ].map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-lg border border-teal-300/20 bg-teal-300/[0.06] px-3 py-1 font-mono text-xs text-teal-200"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-3 border-t border-white/10 pt-5 text-xs">
-              <a
-                href={`mailto:${EMAIL}`}
-                className="font-mono text-teal-300 hover:underline"
-              >
-                {EMAIL}
-              </a>
-              <span className="text-slate-600">•</span>
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-slate-300 hover:text-teal-300"
-              >
-                GitHub
-              </a>
-              <span className="text-slate-600">•</span>
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-slate-300 hover:text-teal-300"
-              >
-                LinkedIn
-              </a>
-            </div>
-          </motion.div>
-        </div>
-      </motion.div>
-    </section>
-  );
-}
-
 export default function PortfolioPage() {
   const [showIntro, setShowIntro] = useState(true);
   const [copied, setCopied] = useState(false);
   const [activeFilter, setActiveFilter] = useState("All");
   const [mobileMenu, setMobileMenu] = useState(false);
-  const [resumeModalOpen, setResumeModalOpen] = useState(false);
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -468,7 +241,6 @@ export default function PortfolioPage() {
       if (e.key === "Escape") {
         setShowIntro(false);
         setMobileMenu(false);
-        setResumeModalOpen(false);
       }
     };
 
@@ -503,7 +275,6 @@ export default function PortfolioPage() {
     { label: "Home", href: "#home" },
     { label: "Projects", href: "#work" },
     { label: "About", href: "#about" },
-    { label: "Resume", href: "#resume" },
     { label: "Skills", href: "#skills" },
     { label: "Contact", href: "#contact" },
   ];
@@ -669,27 +440,15 @@ export default function PortfolioPage() {
                     {link.label}
                   </a>
                 ))}
-                <div className="flex flex-wrap gap-3">
-                  <a
-                    href={RESUME_PDF_URL}
-                    download={RESUME_DOWNLOAD_NAME}
-                    onClick={() => setMobileMenu(false)}
-                    className="inline-flex items-center gap-2 rounded-lg bg-teal-300 px-4 py-2 text-sm font-bold text-[#041019]"
-                  >
-                    <Download size={15} />
-                    <span>Download Resume</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileMenu(false);
-                      setResumeModalOpen(true);
-                    }}
-                    className="rounded-lg border border-teal-300/30 bg-teal-300/10 px-4 py-2 text-left text-sm font-semibold text-teal-300"
-                  >
-                    Preview CV
-                  </button>
-                </div>
+                <a
+                  href={RESUME_PDF_URL}
+                  download={RESUME_DOWNLOAD_NAME}
+                  onClick={() => setMobileMenu(false)}
+                  className="inline-flex w-fit items-center gap-2 rounded-lg bg-teal-300 px-4 py-2 text-sm font-bold text-[#041019]"
+                >
+                  <Download size={15} />
+                  <span>Download Resume</span>
+                </a>
               </div>
             </motion.nav>
           )}
@@ -1116,7 +875,15 @@ export default function PortfolioPage() {
                 improve my problem-solving skills and become a better engineer.
               </motion.p>
 
-              <motion.div variants={fadeUp} className="mt-8">
+              <motion.div variants={fadeUp} className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href={RESUME_PDF_URL}
+                  download={RESUME_DOWNLOAD_NAME}
+                  className="inline-flex items-center gap-2.5 rounded-xl bg-teal-300 px-5 py-3 text-sm font-bold text-[#041019] transition hover:bg-teal-200"
+                >
+                  <Download size={17} />
+                  <span>Download Resume</span>
+                </a>
                 <a
                   href={LINKEDIN_URL}
                   target="_blank"
@@ -1182,9 +949,6 @@ export default function PortfolioPage() {
           <SkillsSection />
         </div>
       </section>
-
-      {/* RESUME SECTION */}
-      <ResumeSection onOpenModal={() => setResumeModalOpen(true)} />
 
       {/* CONTACT */}
       <section
@@ -1264,122 +1028,6 @@ export default function PortfolioPage() {
           </motion.div>
         </motion.div>
       </section>
-
-      {/* PRINTABLE / PREVIEW RESUME MODAL */}
-      <AnimatePresence>
-        {resumeModalOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setResumeModalOpen(false)}
-            className="fixed inset-0 z-[150] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              onClick={(e) => e.stopPropagation()}
-              className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-teal-300/30 bg-[#081321] p-6 text-slate-200 shadow-2xl sm:p-8"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
-                <div>
-                  <p className="font-mono text-xs uppercase tracking-widest text-teal-300">
-                    Curriculum Vitae
-                  </p>
-                  <h3 className="mt-1 text-2xl font-bold text-white">
-                    {RESUME_DATA.name}
-                  </h3>
-                  <p className="text-sm text-slate-300">{RESUME_DATA.title}</p>
-                  <p className="mt-1 font-mono text-xs text-slate-400">
-                    {RESUME_DATA.location} • {EMAIL}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <a
-                    href={RESUME_PDF_URL}
-                    download={RESUME_DOWNLOAD_NAME}
-                    className="inline-flex items-center gap-2 rounded-lg bg-teal-300 px-3.5 py-2 text-xs font-bold text-[#041019] hover:bg-teal-200"
-                  >
-                    <Download size={15} />
-                    <span>Download PDF</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => window.print()}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-3.5 py-2 text-xs font-semibold text-slate-200 hover:border-teal-300/40 hover:text-teal-300"
-                  >
-                    <Printer size={15} />
-                    <span>Print CV</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setResumeModalOpen(false)}
-                    className="cursor-pointer rounded-lg border border-white/15 p-2 text-slate-300 hover:border-teal-300/40 hover:text-teal-300"
-                    aria-label="Close resume modal"
-                  >
-                    <X size={18} />
-                  </button>
-                </div>
-              </div>
-
-              <div className="mt-6 space-y-6 text-sm">
-                <div>
-                  <h4 className="font-mono text-xs uppercase tracking-widest text-teal-300">
-                    Summary
-                  </h4>
-                  <p className="mt-2 leading-relaxed text-slate-300">
-                    {RESUME_DATA.summary}
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="font-mono text-xs uppercase tracking-widest text-teal-300">
-                    Key Projects
-                  </h4>
-                  <div className="mt-3 space-y-3">
-                    {PROJECTS.map((proj) => (
-                      <div
-                        key={proj.id}
-                        className="rounded-xl border border-white/[0.08] bg-[#0a1625] p-3.5"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="font-semibold text-white">
-                            {proj.title}
-                          </span>
-                          <span className="font-mono text-xs text-teal-300">
-                            {proj.stack.join(" • ")}
-                          </span>
-                        </div>
-                        <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-                          {proj.summary}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div>
-                  <h4 className="font-mono text-xs uppercase tracking-widest text-teal-300">
-                    Technical Skills
-                  </h4>
-                  <div className="mt-2.5 flex flex-wrap gap-2">
-                    {SKILLS.map((s) => (
-                      <span
-                        key={s.name}
-                        className="rounded-md bg-white/[0.06] px-2.5 py-1 font-mono text-xs text-slate-200"
-                      >
-                        {s.name}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* FOOTER */}
       <footer className="relative z-10 border-t border-white/[0.07] bg-[#040911] py-8 text-center font-mono text-xs text-slate-500">
